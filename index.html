@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brexel — Contratá servicios con total seguridad</title>
+  <meta name="description" content="Brexel conecta clientes con trabajadores de oficios en Argentina. Pagá con seguridad: tu dinero queda protegido hasta que el trabajo esté terminado." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #1976D2;
+      --primary-dark: #1255A0;
+      --mp: #009EE3;
+      --success: #2E7D32;
+      --text: #1A1A1A;
+      --text-sec: #5A6270;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --border: #E4E8EE;
+      --card-bg: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 900; font-size: 1.3rem; color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 36px; height: 36px; background: var(--primary);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .nav-logo-icon svg { width: 20px; height: 20px; }
+
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { text-decoration: none; color: var(--text-sec); font-weight: 500; font-size: 0.95rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--primary); }
+
+    .nav-cta {
+      background: var(--primary); color: white;
+      padding: 10px 22px; border-radius: 24px;
+      font-weight: 700; font-size: 0.9rem;
+      text-decoration: none; transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 120px 5% 80px;
+      background: linear-gradient(160deg, #EBF3FD 0%, #F8FAFC 50%, #E8F5FF 100%);
+      position: relative; overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(25,118,210,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1100px; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #E3F2FD; color: var(--primary);
+      padding: 6px 14px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-badge span { width: 6px; height: 6px; background: var(--primary); border-radius: 50%; animation: pulse 2s infinite; }
+
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 900; line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.1rem; color: var(--text-sec);
+      line-height: 1.7; margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--primary); color: white;
+      padding: 14px 28px; border-radius: 14px;
+      font-weight: 800; font-size: 1rem;
+      text-decoration: none; display: inline-flex;
+      align-items: center; gap: 8px;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(25,118,210,0.3);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(25,118,210,0.4); }
+
+    .btn-secondary {
+      background: white; color: var(--primary);
+      padding: 14px 28px; border-radius: 14px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; border: 2px solid var(--primary);
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all .2s;
+    }
+    .btn-secondary:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+
+    /* ── HERO VISUAL: FLUJO ANIMADO ── */
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+    }
+
+    .flow-card {
+      background: white;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      width: 100%; max-width: 380px;
+      border: 1px solid var(--border);
+    }
+
+    .flow-title { font-size: 0.75rem; font-weight: 700; color: var(--text-sec); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 20px; }
+
+    .flow-step {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      animation: fadeInStep 0.5s forwards;
+    }
+    .flow-step:last-child { border-bottom: none; }
+    .flow-step:nth-child(2) { animation-delay: 0.3s; }
+    .flow-step:nth-child(3) { animation-delay: 0.6s; }
+    .flow-step:nth-child(4) { animation-delay: 0.9s; }
+    .flow-step:nth-child(5) { animation-delay: 1.2s; }
+    .flow-step:nth-child(6) { animation-delay: 1.5s; }
+
+    @keyframes fadeInStep {
+      from { opacity: 0; transform: translateX(12px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .flow-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+
+    .flow-info { flex: 1; }
+    .flow-label { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+    .flow-sub   { font-size: 0.75rem; color: var(--text-sec); }
+
+    .flow-badge {
+      font-size: 0.7rem; font-weight: 800;
+      padding: 3px 8px; border-radius: 20px;
+    }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--primary);
+      padding: 60px 5%;
+      display: flex; justify-content: center;
+    }
+
+    .stats-inner {
+      max-width: 1100px; width: 100%;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 40px; text-align: center;
+    }
+
+    .stat-num {
+      font-size: 2.8rem; font-weight: 900; color: white;
+      line-height: 1;
+    }
+
+    .stat-label { font-size: 0.95rem; color: rgba(255,255,255,0.75); margin-top: 6px; }
+
+    /* ── SECCIONES ── */
+    section { padding: 100px 5%; }
+
+    .section-eyebrow {
+      font-size: 0.78rem; font-weight: 800; color: var(--primary);
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 900; line-height: 1.2;
+      letter-spacing: -0.02em; margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem; color: var(--text-sec);
+      max-width: 540px; line-height: 1.7;
+    }
+
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    /* ── CÓMO FUNCIONA ── */
+    #como-funciona { background: white; }
+
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0; margin-top: 60px;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute; top: 32px; left: 10%; right: 10%;
+      height: 2px; background: linear-gradient(90deg, var(--primary), var(--mp));
+      z-index: 0;
+    }
+
+    .step {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 0 20px; position: relative; z-index: 1;
+    }
+
+    .step-num {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--primary); color: white;
+      font-size: 1.4rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 0 0 8px white, 0 0 0 10px var(--border);
+    }
+
+    .step:nth-child(3) .step-num { background: linear-gradient(135deg, var(--primary), var(--mp)); }
+    .step:nth-child(5) .step-num { background: var(--success); }
+
+    .step h3 { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+    .step p  { font-size: 0.88rem; color: var(--text-sec); line-height: 1.6; }
+
+    /* ── PARA QUIÉN ── */
+    #para-quien { background: var(--bg); }
+
+    .dual-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 28px; margin-top: 56px;
+    }
+
+    .for-card {
+      background: white; border-radius: 24px;
+      padding: 40px; border: 1px solid var(--border);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .for-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+
+    .for-card-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 20px;
+    }
+
+    .for-card h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 10px; }
+    .for-card p  { font-size: 0.95rem; color: var(--text-sec); margin-bottom: 24px; line-height: 1.7; }
+
+    .for-card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .for-card ul li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; }
+    .for-card ul li::before { content: '✓'; color: var(--success); font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── ESCROW ── */
+    #seguridad { background: linear-gradient(160deg, #1255A0 0%, #1976D2 50%, #009EE3 100%); }
+
+    #seguridad .section-eyebrow { color: rgba(255,255,255,0.7); }
+    #seguridad .section-title { color: white; }
+    #seguridad .section-sub { color: rgba(255,255,255,0.8); }
+
+    .escrow-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px; margin-top: 56px;
+    }
+
+    .escrow-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px; padding: 28px;
+      backdrop-filter: blur(10px);
+    }
+
+    .escrow-card-icon { font-size: 2rem; margin-bottom: 16px; }
+    .escrow-card h3  { font-size: 1rem; font-weight: 800; color: white; margin-bottom: 8px; }
+    .escrow-card p   { font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
+
+    /* ── RUBROS ── */
+    #rubros { background: white; }
+
+    .rubros-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 14px; margin-top: 48px;
+    }
+
+    .rubro-chip {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 16px 12px;
+      text-align: center; font-size: 0.85rem; font-weight: 600;
+      color: var(--text); transition: all .2s; cursor: default;
+    }
+    .rubro-chip:hover { border-color: var(--primary); background: #E3F2FD; color: var(--primary); transform: translateY(-2px); }
+    .rubro-chip span { display: block; font-size: 1.4rem; margin-bottom: 6px; }
+
+    /* ── FAQ ── */
+    #faq { background: var(--bg); }
+
+    .faq-list { margin-top: 48px; display: flex; flex-direction: column; gap: 14px; max-width: 780px; }
+
+    .faq-item {
+      background: white; border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+    }
+
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 24px; cursor: pointer;
+      font-weight: 700; font-size: 0.95rem;
+      user-select: none; transition: background .15s;
+    }
+    .faq-q:hover { background: var(--bg); }
+
+    .faq-q .arrow { font-size: 1.1rem; transition: transform .3s; color: var(--primary); }
+    .faq-item.open .arrow { transform: rotate(180deg); }
+
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height .35s ease, padding .35s ease;
+      font-size: 0.92rem; color: var(--text-sec); line-height: 1.7;
+      padding: 0 24px;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding: 0 24px 20px; }
+
+    /* ── CTA FINAL ── */
+    #descargar {
+      background: var(--text); color: white;
+      text-align: center; padding: 100px 5%;
+    }
+
+    #descargar h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900; margin-bottom: 16px; letter-spacing: -0.02em;
+    }
+
+    #descargar p { font-size: 1.1rem; color: rgba(255,255,255,0.65); margin-bottom: 40px; }
+
+    .store-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+    .store-btn {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.1); border: 1.5px solid rgba(255,255,255,0.2);
+      color: white; text-decoration: none;
+      padding: 14px 24px; border-radius: 14px;
+      font-weight: 700; font-size: 0.95rem;
+      transition: background .2s, transform .15s;
+    }
+    .store-btn:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+    .store-btn span { font-size: 1.6rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0D1117; color: rgba(255,255,255,0.5);
+      padding: 40px 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+      font-size: 0.85rem;
+    }
+
+    footer a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color .2s; }
+    footer a:hover { color: white; }
+
+    .footer-links { display: flex; gap: 24px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .stats-inner { grid-template-columns: 1fr; gap: 24px; }
+      .steps::before { display: none; }
+      .steps { grid-template-columns: 1fr; gap: 32px; }
+      .dual-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+        <circle cx="12" cy="12" r="2"/>
+      </svg>
+    </div>
+    Brexel
+  </a>
+  <div class="nav-links">
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#para-quien">Para quién</a>
+    <a href="#seguridad">Seguridad</a>
+    <a href="#rubros">Servicios</a>
+    <a href="#faq">FAQ</a>
+    <a href="#descargar" class="nav-cta">Descargar app</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span></span> Ya disponible en Argentina</div>
+      <h1>Contratá servicios con <em>total seguridad</em></h1>
+      <p>Brexel conecta clientes con trabajadores de oficios. Tu dinero queda protegido hasta que el trabajo esté terminado — sin riesgo para ninguna de las dos partes.</p>
+      <div class="hero-btns">
+        <a href="#descargar" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Descargar gratis
+        </a>
+        <a href="#como-funciona" class="btn-secondary">Ver cómo funciona</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="flow-card">
+        <div class="flow-title">Flujo de contratación en vivo</div>
+
+        <div class="flow-step">
+          <div class="flow-icon" style="background:#E3F2FD">👤</div>
+          <div class="flow-info">
+            <div class="flow-label">Cliente envía solicitud</div>
+            <div class="flow-sub">¿Cuánto cobrás por este trabajo?</div>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-icon" style="background:#FFF3E0">🔨</div>
+          <div class="flow-info">
+            <div class="flow-label">Trabajador propone precio</div>
+            <div class="flow-sub">Te cobro $15.000 por el servicio</div>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-icon" style="background:#E3F2FD">💳</div>
+          <div class="flow-info">
+            <div class="flow-label">Cliente paga con Mercado Pago</div>
+            <div class="flow-sub">Pago seguro · Dinero retenido</div>
+          </div>
+          <span class="flow-badge" style="background:#E3F2FD;color:#1976D2">🔒 Escrow</span>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-icon" style="background:#E8F5E9">✅</div>
+          <div class="flow-info">
+            <div class="flow-label">Trabajo confirmado</div>
+            <div class="flow-sub">Ambas partes confirman el cierre</div>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-icon" style="background:#E8F5E9">💸</div>
+          <div class="flow-info">
+            <div class="flow-label">Fondos liberados</div>
+            <div class="flow-sub">El trabajador recibe el pago</div>
+          </div>
+          <span class="flow-badge" style="background:#E8F5E9;color:#2E7D32">✓ Listo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Pagos protegidos por escrow</div>
+    </div>
+    <div>
+      <div class="stat-num">+60</div>
+      <div class="stat-label">Categorías de servicios</div>
+    </div>
+    <div>
+      <div class="stat-num">3%</div>
+      <div class="stat-label">Comisión por trabajo completado</div>
+    </div>
+  </div>
+</div>
+
+<!-- CÓMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="section-inner">
+    <div class="section-eyebrow">El proceso</div>
+    <h2 class="section-title">Simple para los dos lados</h2>
+    <p class="section-sub">Desde que se acuerda el precio hasta que se libera el pago, Brexel acompaña cada paso del camino.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Encontrás al trabajador</h3>
+        <p>Buscás por rubro, zona y reputación. Ves el historial verificado de cada trabajador.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Acordás el precio</h3>
+        <p>El trabajador propone su precio en el chat. Vos aceptás o negociás antes de comprometerte.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Pagás con seguridad</h3>
+        <p>El dinero queda retenido por Brexel. El trabajador no lo recibe hasta que el trabajo esté listo.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Confirmás el trabajo</h3>
+        <p>Cuando todo está bien, confirmás. Si hay un problema, abre mediación con un agente Brexel.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <h3>Fondos liberados</h3>
+        <p>El dinero va automáticamente al trabajador. Ambos se puntúan para fortalecer la comunidad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUIÉN -->
+<section id="para-quien">
+  <div class="section-inner">
+    <div class="section-eyebrow">Para todos</div>
+    <h2 class="section-title">Diseñado para los dos lados</h2>
+    <p class="section-sub">Tanto si contratás como si ofrecés servicios, Brexel te da las herramientas para trabajar con confianza.</p>
+
+    <div class="dual-grid">
+      <div class="for-card">
+        <div class="for-card-icon" style="background:#E3F2FD">👤</div>
+        <h3>Para clientes</h3>
+        <p>Encontrá al profesional correcto para cualquier trabajo del hogar, empresa o proyecto personal — con la tranquilidad de que tu dinero está protegido.</p>
+        <ul>
+          <li>Pagá solo cuando el trabajo esté terminado</li>
+          <li>Mediación gratuita si hay algún problema</li>
+          <li>Reputación verificada de cada trabajador</li>
+          <li>Chat directo para acordar detalles</li>
+          <li>Historial completo de tus contrataciones</li>
+        </ul>
+      </div>
+
+      <div class="for-card">
+        <div class="for-card-icon" style="background:#FFF3E0">🔨</div>
+        <h3>Para trabajadores</h3>
+        <p>Mostrá tus habilidades, conseguí clientes y cobrá con seguridad. Brexel te garantiza el pago antes de que empieces a trabajar.</p>
+        <ul>
+          <li>El pago está asegurado antes de arrancar</li>
+          <li>Cobrás automáticamente al confirmar el trabajo</li>
+          <li>Construí tu reputación con cada trabajo</li>
+          <li>Ofrecé tus servicios en múltiples categorías</li>
+          <li>Aceptá o rechazá propuestas libremente</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGURIDAD / ESCROW -->
+<section id="seguridad">
+  <div class="section-inner">
+    <div class="section-eyebrow">Sistema escrow</div>
+    <h2 class="section-title">Tu dinero, siempre protegido</h2>
+    <p class="section-sub">Brexel retiene el pago hasta que el trabajo se confirme. Ni el cliente pierde su dinero, ni el trabajador trabaja gratis.</p>
+
+    <div class="escrow-grid">
+      <div class="escrow-card">
+        <div class="escrow-card-icon">🔒</div>
+        <h3>Pago retenido</h3>
+        <p>El dinero queda congelado en Brexel desde el momento del pago hasta la confirmación del trabajo.</p>
+      </div>
+      <div class="escrow-card">
+        <div class="escrow-card-icon">⚖️</div>
+        <h3>Mediación humana</h3>
+        <p>Si hay un conflicto, un agente Brexel se pone en contacto con ambas partes y resuelve por Zoom o WhatsApp.</p>
+      </div>
+      <div class="escrow-card">
+        <div class="escrow-card-icon">💳</div>
+        <h3>Mercado Pago</h3>
+        <p>Todos los pagos pasan por Mercado Pago, la plataforma de pagos más grande de América Latina.</p>
+      </div>
+      <div class="escrow-card">
+        <div class="escrow-card-icon">⏱️</div>
+        <h3>Liberación automática</h3>
+        <p>Si el cliente no responde en 7 días luego de que el trabajo se marca como terminado, los fondos se liberan automáticamente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RUBROS -->
+<section id="rubros">
+  <div class="section-inner">
+    <div class="section-eyebrow">Categorías</div>
+    <h2 class="section-title">Más de 60 tipos de servicio</h2>
+    <p class="section-sub">Desde plomería hasta diseño gráfico — Brexel conecta con el profesional que necesitás.</p>
+
+    <div class="rubros-grid">
+      <div class="rubro-chip"><span>🔧</span>Plomería</div>
+      <div class="rubro-chip"><span>⚡</span>Electricidad</div>
+      <div class="rubro-chip"><span>🏗️</span>Albañilería</div>
+      <div class="rubro-chip"><span>🎨</span>Pintura</div>
+      <div class="rubro-chip"><span>🌿</span>Jardinería</div>
+      <div class="rubro-chip"><span>🧹</span>Limpieza</div>
+      <div class="rubro-chip"><span>🛋️</span>Carpintería</div>
+      <div class="rubro-chip"><span>❄️</span>Aire acond.</div>
+      <div class="rubro-chip"><span>📱</span>Tecnología</div>
+      <div class="rubro-chip"><span>🚗</span>Mecánica</div>
+      <div class="rubro-chip"><span>🎓</span>Clases</div>
+      <div class="rubro-chip"><span>🐾</span>Mascotas</div>
+      <div class="rubro-chip"><span>🍳</span>Gastronomía</div>
+      <div class="rubro-chip"><span>💪</span>Fitness</div>
+      <div class="rubro-chip"><span>🎸</span>Música</div>
+      <div class="rubro-chip"><span>📸</span>Fotografía</div>
+      <div class="rubro-chip"><span>🖥️</span>Diseño</div>
+      <div class="rubro-chip"><span>📦</span>Mudanzas</div>
+      <div class="rubro-chip"><span>🔑</span>Cerrajería</div>
+      <div class="rubro-chip"><span>➕</span>Y más...</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-eyebrow">Preguntas frecuentes</div>
+    <h2 class="section-title">Todo lo que necesitás saber</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          ¿Qué pasa si el trabajo no se hace bien?
+          <span class="arrow">▾</span>
+        </div>
+        <div class="faq-a">Si no estás conforme, podés apelar antes de liberar el pago. Un agente de Brexel se pone en contacto con ambas partes y resuelve la situación. El dinero queda congelado hasta que se llegue a un acuerdo.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          ¿Cuánto cobra Brexel por cada trabajo?
+          <span class="arrow">▾</span>
+        </div>
+        <div class="faq-a">Brexel cobra una comisión del 3% del monto del trabajo, descontada automáticamente al momento de liberar el pago al trabajador. Para el cliente, el costo es el precio acordado sin cargos extra.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          ¿Puedo pagar en efectivo?
+          <span class="arrow">▾</span>
+        </div>
+        <div class="faq-a">Sí, podés acordar el pago en efectivo con el trabajador. En ese caso, Brexel registra el acuerdo pero no puede proteger el pago ni mediar en conflictos. Recomendamos siempre usar el sistema de pago integrado para tener cobertura completa.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          ¿Cómo reciben el dinero los trabajadores?
+          <span class="arrow">▾</span>
+        </div>
+        <div class="faq-a">Los trabajadores configuran su CVU o alias de Mercado Pago en la billetera de Brexel. Cuando un trabajo se confirma como terminado, el dinero se transfiere automáticamente a esa cuenta.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          ¿Qué pasa si el cliente no confirma el trabajo?
+          <span class="arrow">▾</span>
+        </div>
+        <div class="faq-a">Si el trabajador marca el trabajo como terminado y el cliente no responde en 7 días, los fondos se liberan automáticamente. No hay riesgo de que el trabajo quede impago por falta de respuesta.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          ¿Brexel verifica a los trabajadores?
+          <span class="arrow">▾</span>
+        </div>
+        <div class="faq-a">Sí. Los trabajadores pueden obtener una insignia de verificación biométrica en su perfil. Además, el sistema de reputación acumula reseñas de trabajos reales, por lo que podés ver el historial completo de cada profesional antes de contratar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="descargar">
+  <h2>Empezá a usar Brexel hoy</h2>
+  <p>Disponible para Android. iOS próximamente.</p>
+  <div class="store-btns">
+    <a href="#" class="store-btn">
+      <span>🤖</span>
+      <div>
+        <div style="font-size:0.7rem;opacity:.7">Descargar en</div>
+        <div>Google Play</div>
+      </div>
+    </a>
+    <a href="#" class="store-btn" style="opacity:.5;cursor:default">
+      <span>🍎</span>
+      <div>
+        <div style="font-size:0.7rem;opacity:.7">Próximamente en</div>
+        <div>App Store</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="color:rgba(255,255,255,0.4)">© 2026 Brexel Argentina S.A. Todos los derechos reservados.</div>
+  <div class="footer-links">
+    <a href="#">Términos de uso</a>
+    <a href="#">Privacidad</a>
+    <a href="#">Soporte</a>
+    <a href="#">Contacto</a>
+  </div>
+</footer>
+
+<script>
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Animación suave al hacer scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.step, .for-card, .escrow-card, .rubro-chip').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
